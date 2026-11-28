@@ -1,0 +1,143 @@
+/* Giao diện sáng, gần với d3_cars: nền xanh xám rất nhạt, thẻ trắng, nhấn xanh #0a72ff. */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --line: #e3e9f4;
+  --text: #334155;
+  --muted: #64748b;
+  --accent: #0a72ff;
+  --accent-soft: #e8f1ff;
+  --pos: #16be61;
+  --neg: #e72955;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Open Sans", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app { max-width: 1240px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* ---- đầu trang ---- */
+.top { padding: 28px 0 14px; }
+.top h1 { margin: 0; font-size: 28px; font-weight: 700; color: #1e293b; letter-spacing: -0.3px; }
+.top p { margin: 4px 0 0; color: var(--muted); }
+
+/* ---- tab ---- */
+.tabs { margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.tabs .tab {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  padding: 10px 18px !important;
+  font-weight: 600;
+  color: var(--muted) !important;
+  cursor: pointer;
+}
+.tabs .tab--selected {
+  color: var(--accent) !important;
+  border-bottom: 3px solid var(--accent) !important;
+  background: transparent !important;
+}
+
+/* ---- trang / thẻ ---- */
+.page.hidden { height: 0; overflow: hidden; visibility: hidden; margin: 0; padding: 0; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #1e293b; }
+
+.controls { display: grid; grid-template-columns: minmax(280px, 1.4fr) minmax(220px, 1fr); gap: 24px; align-items: end; }
+
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.field > label, #blk-lags > label {
+  display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted);
+}
+.controls .field { margin-bottom: 0; }
+.field label input[type="radio"] { margin-right: 4px; }
+.axis-checklist { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.axis-checklist label { font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text); }
+.axis-checklist input { margin-right: 4px; }
+
+/* ---- thống kê đầu trang (giống Stats của d3_cars) ---- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; display: flex; flex-direction: column;
+}
+.stat .value { font-size: 26px; font-weight: 700; color: var(--accent); line-height: 1.15; }
+.stat .info { margin-top: 2px; font-size: 12px; color: var(--muted); }
+
+.row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row.two .card { margin-bottom: 16px; }
+.row.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.row.three .card { margin-bottom: 16px; }
+.auxiliary-table .card { margin-bottom: 16px; }
+.auxiliary-row { align-items: start; }
+.auxiliary-row .card { min-width: 0; }
+.auxiliary-row .card h3 { font-size: 14px; }
+
+.hint { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.hint.small { margin: 6px 0 0; font-size: 12px; }
+
+/* ---- chú giải màu ---- */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; font-size: 12px; color: var(--text); }
+.chip i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; }
+
+/* ---- trang dự đoán ---- */
+.predict-grid { display: grid; grid-template-columns: 390px 1fr; gap: 18px; align-items: start; }
+.controls-col { position: sticky; top: 12px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.holiday { margin: 2px 0 14px; }
+.lags { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.lag label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.lag input {
+  width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; color: var(--text);
+}
+.lag input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+
+/* thanh trượt cần chừa chỗ cho nhãn giá trị ở dưới */
+.field .rc-slider, .field .dash-slider-container { margin-bottom: 30px; }
+
+.result { background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%); }
+.result .muted { color: var(--muted); }
+.result .small { font-size: 12px; margin-top: 4px; }
+.result .big { font-size: 54px; font-weight: 800; color: var(--accent); line-height: 1.1; letter-spacing: -1px; }
+.result .unit { font-size: 16px; color: var(--muted); }
+.result .actual { margin-top: 8px; font-weight: 600; color: #1e293b; }
+
+/* ---- bảng độ chính xác ---- */
+table.metrics { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.metrics th, table.metrics td { padding: 7px 10px; text-align: right; border-bottom: 1px solid #eef2f8; }
+table.metrics th:first-child, table.metrics td:first-child { text-align: left; }
+table.metrics th { background: #f1f5fb; font-weight: 600; }
+table.metrics tr.best td { font-weight: 700; }
+table.metrics tr.best td:nth-child(2) { color: var(--pos); }
+table.metrics tr.sel td { background: var(--accent-soft); }
+table.metrics tr.base td { color: var(--muted); font-style: italic; }
+
+footer { margin-top: 24px; color: var(--muted); font-size: 12px; text-align: center; }
+
+/* ---- màn hình hẹp ---- */
+@media (max-width: 1000px) {
+  .predict-grid { grid-template-columns: 1fr; }
+  .controls-col { position: static; }
+  .row.two, .row.three, .controls { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}

@@ -21,3 +21,8 @@ For any reason D3 does not work well with Chrome and CORS origin so if you want 
 ## Example
 
 ![Example of the visualization](https://github.com/mtrebi/d3_cars/blob/master/example_vis.png)
+
+## Tài liệu chi tiết
+
+Xem [OVERVIEW.md](OVERVIEW.md) để biết cách chạy dự án, cách sử dụng giao diện,
+cấu trúc dữ liệu và luồng hoạt động giữa các biểu đồ.
